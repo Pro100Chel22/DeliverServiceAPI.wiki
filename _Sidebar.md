@@ -7,7 +7,7 @@
     * [DTO](DTO)
     * [Enums](Enums)
     * [БД](БД)
-  * Services
+  * [Services](Services)
 * Технологии используемые в проекте
   * JWT-токены
   * Net 7
