@@ -43,7 +43,7 @@
 Ответы:
 Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 200, если выход из всех сессий прошел успешно.
 Вернет код 401, если не указан JWT токен или токен больше не валиден по времени.
-Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
+Вернет код 403, если токен больше не валиден по причине не связанности с refresh токеном.
 Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ### LogoutCurrent
@@ -54,10 +54,10 @@
 Для доступа к методу необходимо в header запроса указать JWT токен, выданный при регистрации или входа в существующий аккаунт.
 
 Ответы:
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 200, если выход из текущей сессии прошел успешно.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 200, если выход из текущей сессии прошел успешно.
 Вернет код 401, если не указан JWT токен или токен больше не валиден по времени.
-Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет код 403, если токен больше не валиден по причине не связанности с refresh токеном.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ### Refresh
 Данный метод необходим для обновления access токена с протекшим временем жизни, и только таким. Несвязанные access токены с refresh токенами нельзя обновить.
@@ -68,9 +68,9 @@
 Через тело запроса принимает модель [RefreshDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#RefreshDTO).
 
 Ответы:
-Вернет модель [TokenResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#TokenResponseDTO) с кодом 200, если обновление прошло успешно.
+Вернет модель [TokenResponseDTO](DTO#TokenResponseDTO) с кодом 200, если обновление прошло успешно.
 Вернет код 401, если access токен не валиден, либо не связан с refresh токеном, либо refresh токен не найден.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ### GetUserInfo
 Данный метод необходим для просмотра текущей информации о пользователе.
@@ -80,10 +80,10 @@
 Для доступа к методу необходимо в header запроса указать JWT токен, выданный при регистрации или входа в существующий аккаунт.
 
 Ответы:
-Вернет модель [UserResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#UserResponseDTO) с кодом 200, если информация получена успешно.
+Вернет модель [UserResponseDTO](DTO#UserResponseDTO) с кодом 200, если информация получена успешно.
 Вернет код 401, если не указан JWT токен или токен больше не валиден по времени.
-Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет код 403, если токен больше не валиден по причине не связанности с refresh токеном.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ### EditUserInfo
 Данный метод необходим для изменения информации о пользователе.
@@ -91,14 +91,14 @@
 Запросы:
 Доступ осуществляется по адресу PUT /api/account/profile.
 Для доступа к методу необходимо в header запроса указать JWT токен, выданный при регистрации или входа в существующий аккаунт.
-Через тело запроса принимает модель [UserEditRequestDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO).
+Через тело запроса принимает модель [UserEditRequestDTO](DTO).
 
 Ответы:
-Вернет модель [UserResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#UserResponseDTO) с кодом 200, если информация получена успешно.
+Вернет модель [UserResponseDTO](DTO#UserResponseDTO) с кодом 200, если информация получена успешно.
 Вернет модель HttpValidationProblemDetails с кодом 400, если была допущена ошибка в данных.
 Вернет код 401, если не указан JWT токен или токен больше не валиден по времени.
-Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет код 403, если токен больше не валиден по причине не связанности с refresh токеном.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ## AddressController
 ### GetAddress
@@ -109,8 +109,8 @@
 Через query принимает int parentObjectId (id родительского элемента) и string query (название нужного элемента).
 
 Ответы:
-Вернет список моделей [SearchAddressDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#SearchAddressDTO) с кодом 200, если информация получена успешно.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет список моделей [SearchAddressDTO](DTO#SearchAddressDTO) с кодом 200, если информация получена успешно.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ### GetAddressChain
 Данный метод необходим для получения цепочки адресных элементов от корня до указанного элемента.
@@ -120,9 +120,9 @@
 Через query принимает Guid ObjectGuid (id последнего элемента цепочки).
 
 Ответы:
-Вернет список моделей [SearchAddressDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#SearchAddressDTO) с кодом 200, если информация получена успешно.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 404, если указанный элемент не найден.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет список моделей [SearchAddressDTO](DTO#SearchAddressDTO) с кодом 200, если информация получена успешно.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 404, если указанный элемент не найден.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ## BasketController
 ### GetDishInBasket
@@ -133,10 +133,10 @@
 Для доступа к методу необходимо в header запроса указать JWT токен, выданный при регистрации или входа в существующий аккаунт.
 
 Ответы:
-Вернет список моделей [DishBasketDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#DishBasketDTO) с кодом 200, если информация получена успешно.
+Вернет список моделей [DishBasketDTO](DTO#DishBasketDTO) с кодом 200, если информация получена успешно.
 Вернет код 401, если не указан JWT токен или токен больше не валиден по времени.
-Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет код 403, если токен больше не валиден по причине не связанности с refresh токеном.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ### PutDishInBasket
 Данный метод необходим для добавления блюда в корзину пользователя.
@@ -149,9 +149,9 @@
 Ответы:
 Вернет код 200, если добавление прошло успешно.
 Вернет код 401, если не указан JWT токен или токен больше не валиден по времени.
-Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 404, если указанное блюдо не найден.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет код 403, если токен больше не валиден по причине не связанности с refresh токеном.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 404, если указанное блюдо не найден.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ### DeletDishFromBasket
 Данный метод необходим для удаления блюда из корзины пользователя.
@@ -164,9 +164,9 @@
 Ответы:
 Вернет код 200, если удаление прошло успешно.
 Вернет код 401, если не указан JWT токен или токен больше не валиден по времени.
-Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 404, если указанное блюдо не найден.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет код 403, если токен больше не валиден по причине не связанности с refresh токеном.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 404, если указанное блюдо не найден.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ## DishController
 ### GetDishesAsync
@@ -174,12 +174,12 @@
 
 Запросы:
 Доступ осуществляется по адресу GET /api/dish.
-Через query принимает [catrgory](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Enums#DishCategory)[], bool isVegetarian, [dishSorting](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Enums#DishSorting), int page.
+Через query принимает [catrgory](Enums#DishCategory), bool isVegetarian, [dishSorting](Enums#DishSorting), int page.
 
 Ответы:
-Вернет модель [DishPageListDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#DishPageListDTO) с кодом 200, если информация получена успешно.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 400, если была допущена ошибка в данных.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет модель [DishPageListDTO](DTO#DishPageListDTO) с кодом 200, если информация получена успешно.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 400, если была допущена ошибка в данных.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ### GetDishInfoAsync
 Данный метод необходим для получения информации о блюде
@@ -189,9 +189,9 @@
 Через query принимает Guid id блюда.
 
 Ответы:
-Вернет модель [DishDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#DishDTO) с кодом 200, если информация получена успешно.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 404, если указанное блюдо не найден.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет модель [DishDTO](DTO#DishDTO) с кодом 200, если информация получена успешно.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 404, если указанное блюдо не найден.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ### CheckSetRating
 Данный метод необходим для проверки на то, может ли пользователь поставить оценку.
@@ -204,9 +204,9 @@
 Ответы:
 Вернет bool с кодом 200, если информация получена успешно.
 Вернет код 401, если не указан JWT токен или токен больше не валиден по времени.
-Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 404, если указанное блюдо не найден.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет код 403, если токен больше не валиден по причине не связанности с refresh токеном.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 404, если указанное блюдо не найден.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ### SetRating
 Данный метод необходим для того, чтобы пользователь мог поставить оценку заказанному блюду.
@@ -217,11 +217,11 @@
 Через query принимает Guid id блюда и int value значение оценки.
 
 Ответы:
-Вернет [DishDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#DishDTO) с кодом 200, если информация обновлена успешно.
+Вернет [DishDTO](DTO#DishDTO) с кодом 200, если информация обновлена успешно.
 Вернет код 401, если не указан JWT токен или токен больше не валиден по времени.
-Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 404, если указанное блюдо не найден.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет код 403, если токен больше не валиден по причине не связанности с refresh токеном.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 404, если указанное блюдо не найден.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ## OrderController
 ### GetOrderInfo
@@ -233,11 +233,11 @@
 Через path принимает Guid id заказа.
 
 Ответы:
-Вернет [OrderInfoDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#OrderInfoDTO) с кодом 200, если информация получена успешно.
+Вернет [OrderInfoDTO](DTO#OrderInfoDTO) с кодом 200, если информация получена успешно.
 Вернет код 401, если не указан JWT токен или токен больше не валиден по времени.
-Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 404, если указанный заказ не найден.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет код 403, если токен больше не валиден по причине не связанности с refresh токеном.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 404, если указанный заказ не найден.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ### GetListOrderInfo
 Данный метод необходим получения информации о всех заказа пользователя.
@@ -247,10 +247,10 @@
 Для доступа к методу необходимо в header запроса указать JWT токен, выданный при регистрации или входа в существующий аккаунт.
 
 Ответы:
-Вернет список моделей [OrderInfoDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO) с кодом 200, если информация получена успешно.
+Вернет список моделей [OrderInfoDTO](DTO) с кодом 200, если информация получена успешно.
 Вернет код 401, если не указан JWT токен или токен больше не валиден по времени.
-Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет код 403, если токен больше не валиден по причине не связанности с refresh токеном.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ### CreatOrderFromBasket
 Данный метод необходим создания заказа из текущей корзины пользователя.
@@ -258,13 +258,13 @@
 Запросы:
 Доступ осуществляется по адресу POST /api/order.
 Для доступа к методу необходимо в header запроса указать JWT токен, выданный при регистрации или входа в существующий аккаунт.
-Принимает через тело запроса модель [OrderCreateDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#OrderCreateDTO).
+Принимает через тело запроса модель [OrderCreateDTO](DTO#OrderCreateDTO).
 
 Ответы:
 Вернет код 200, если заказ создан успешно.
 Вернет код 401, если не указан JWT токен или токен больше не валиден по времени.
-Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет код 403, если токен больше не валиден по причине не связанности с refresh токеном.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ### ConfirmOrderDelivery
 Данный метод необходим создания для подтверждения заказа.
@@ -277,7 +277,7 @@
 Ответы:
 Вернет код 200, если заказ обновлен успешно.
 Вернет код 401, если не указан JWT токен или токен больше не валиден по времени.
-Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 404, если указанный заказ не найден.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет код 403, если токен больше не валиден по причине не связанности с refresh токеном.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 404, если указанный заказ не найден.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 ***
