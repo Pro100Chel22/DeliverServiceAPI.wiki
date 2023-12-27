@@ -9,8 +9,8 @@
     * [БД](БД)
   * [Services](Services)
 * Технологии используемые в проекте
-  * JWT-токены
-  * Net 7
+  * [JWT-токены](JWT-токены)
+  * [Net 7](Net 7)
     * ASPNET Dependency Injection
     * ASPNET Middleware
     * ASPNET Web API
