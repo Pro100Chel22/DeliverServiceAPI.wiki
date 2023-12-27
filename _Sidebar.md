@@ -1,6 +1,6 @@
 * О проекте
 * Реализованные части проекта
-* * Controllers
+  * Controllers
 * * Exceptions
 * * Middlewares
 * * Models
