@@ -1,23 +1,23 @@
 * О проекте
 * Реализованные части проекта
   * Controllers
-* * Exceptions
-* * Middlewares
-* * Models
-* * * DTO
-* * * Enums
-* * * БД
-* * Services
-* Технологии используемые в проекте
-* * JWT-токены
-* * Net 7
-* * * ASPNET Dependency Injection
-* * * ASPNET Middleware
-* * * ASPNET Web API
-* * * Entity Framework
-* * NLog
-* * Swagger
-* Требования
-* * Диаграмма классов предметной области
-* * Нефункциональные требования
-* * Функциональные требования
+  * Exceptions
+  * Middlewares
+  * Models
+    * DTO
+    * Enums
+    * БД
+  * Services
+  Технологии используемые в проекте
+    JWT-токены
+    Net 7
+    * ASPNET Dependency Injection
+    * ASPNET Middleware
+    * ASPNET Web API
+    * Entity Framework
+    NLog
+  * Swagger
+  Требования
+  * Диаграмма классов предметной области
+  * Нефункциональные требования
+  * Функциональные требования
