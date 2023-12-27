@@ -33,12 +33,13 @@ HMACSHA256(base64UrlEncode(header) + "." + base64UrlEncode(payload), secret)
 
 
 Далее в appsettings.json добавить секретный ключ:
-
+```
 "ApiSettings": {
   "Secret": "Any Secret Key"
 }
+```
 После чего в Program.cs необходимо настроить аутентификации, в примере ниже сначал происходит настройка схемы аутентификации, после чего настройка самого JWT-токена. Поле RequireHttpsMetadata указывает должен ли использоваться HTTPS или нет, поле TokenValidationParameters имеет несколько внутренних полей для настройки валидации, некторые из них представлены в примере. ValidateIssuerSigningKey говорит, нужно ли проверять ключ подписи токена или нет, если нужно, то в IssuerSigningKey указывает секретный ключ, созданный ранее в appsettings.json, причем сначала он декодируется в битовое представление и передается в SymmetricSecurityKey. Соответственно ValidateIssuer говорит, стоит ли проверять издателя токена, и если да, то в ValidIssuer указываем издателя, с остальными параметрами TokenValidationParameters все работает так же.
-
+```
 var key = builder.Configuration.GetValue<string>("ApiSettings:Secret");
 builder.Services.AddAuthentication(authOptions =>
 {
@@ -56,11 +57,12 @@ builder.Services.AddAuthentication(authOptions =>
             ValidateAudience = false
         };
     });
+```
 Далее в Program.cs необходимо также добавить [middleware](ASPNET-Middleware) для аутентификации:
 
 app.UseAuthentication();
 Для того, чтобы добавить в Swagger возможность работать с аутентификацией, необходимо добавить следующий код:
-
+```
 builder.Services.AddSwaggerGen(options =>
 {
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -88,8 +90,9 @@ builder.Services.AddSwaggerGen(options =>
         }
     });
 });
-После настройки проекта для JWT аутентификации, научимся создавать токены. Для этого нужно создать JwtSecurityTokenHandler, благодаря которому будет сгенерирован токен, и SecurityTokenDescriptor, в котором будет проходить описание токена. В Subject, который является объектом типа ClaimsIdentity, происходит перечисление утверждений (полезной информации), в примере созданы Claim для имя пользователя и его роли. В Expires указывается, сколько будет действителен токен, в SigningCredentials указаны секретный ключ из appsettings.json и алгоритм подписи в данном примере это SHA256, а в Issuer указывает издатель. Это лишь некоторые настройки SecurityTokenDescriptor. И в конце происходит генерация токен с помщью ранее созданного JwtSecurityTokenHandler.
-
+```
+После настройки проекта для JWT аутентификации, научимся создавать токены. Для этого нужно создать JwtSecurityTokenHandler, благодаря которому будет сгенерирован токен, и SecurityTokenDescriptor, в котором будет проходить описание токена. В Subject, который является объектом типа ClaimsIdentity, происходит перечисление утверждений (полезной информации), в примере созданы Claim для имя пользователя и его роли. В Expires указывается, сколько будет действителен токен, в SigningCredentials указаны секретный ключ из appsettings.json и алгоритм подписи в данном примере это SHA256, а в Issuer указывает издатель. Это лишь некоторые настройки SecurityTokenDescriptor. И в конце происходит генерация токен с помощью ранее созданного JwtSecurityTokenHandler.
+```
  var tokenHandler = new JwtSecurityTokenHandler();
  var key = Encoding.ASCII.GetBytes(key);
  
@@ -106,8 +109,9 @@ builder.Services.AddSwaggerGen(options =>
  };
 
  var token = tokenHandler.CreateToken(tokenDescriptor);
+```
 Теперь, если у нас есть контроллер и мы хотим защитить его методы авторизацией, то рядом с методом прописываем атрибут [Authorize], тогда если кто-то захочет обратиться к данному методу, то он должен отправить JWT-токен вместе с запросом, если токен действителен, то пользователь попадет в метод, иначе выдаст код 401. Также если мы хотим проверить роль пользователя, то в том же атрибуте должны указать проверку [Authorize(Roles = "AnyRoles")], если роль пользователя не та, то выдаст код 403.
-
+```
 [ApiController]
 [Route("[controller]")]
 public class WeatherForecastController : ControllerBase
@@ -133,3 +137,4 @@ public class WeatherForecastController : ControllerBase
         await _weatherForecastService.Add(model);
     }
 }
+```
