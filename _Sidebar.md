@@ -1,7 +1,7 @@
 * [О проекте](О-проекте)
 * Реализованные части проекта
   * [Controllers](Controllers)
-  * Exceptions
+  * [Exceptions](Exceptions)
   * Middlewares
   * Models
     * DTO
