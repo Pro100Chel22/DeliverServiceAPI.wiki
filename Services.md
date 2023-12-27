@@ -4,72 +4,72 @@
 ###  RegisterAsync
 Данный метод необходим для создания пользовательского аккаунта.
 
-Входные данные:
-Принимает модель [RegistrationRequestDTO](DTO).
+* Входные данные:
+  * Принимает модель [RegistrationRequestDTO](DTO).
 
-Возврат:
-Вернет модель [TokenResponseDTO](DTO), если регистрация прошла успешно.
-Создаст исключение [ValidationProblemException](Exceptions), если была допущена ошибка в данных.
+* Возврат:
+  * Вернет модель [TokenResponseDTO](DTO), если регистрация прошла успешно.
+  * Создаст исключение [ValidationProblemException](Exceptions), если была допущена ошибка в данных.
 
 ### LoginAsync
 Данный метод необходим для входа в уже существующий аккаунт.
 
-Входные данные:
-Принимает модель [LoginRequestDTO](DTO).
+* Входные данные:
+  * Принимает модель [LoginRequestDTO](DTO).
 
-Возврат:
-Вернет модель [TokenResponseDTO](DTO), если регистрация прошла успешно.
-Создаст исключение [ValidationProblemException](Exceptions), если была допущена ошибка в данных.
-Создаст исключение [NotFoundException](Exceptions), если пользователь с таким паролем и почтой не найден.
+* Возврат:
+  * Вернет модель [TokenResponseDTO](DTO), если регистрация прошла успешно.
+  * Создаст исключение [ValidationProblemException](Exceptions), если была допущена ошибка в данных.
+  * Создаст исключение [NotFoundException](Exceptions), если пользователь с таким паролем и почтой не найден.
 
 ### LogoutAllAsync
 Данный метод необходим для того, чтобы выйти из всех текущих сессий, например, на разных устройствах. 
 
-Входные данные:
-Принимает Guid userId.
+* Входные данные:
+  * Принимает Guid userId.
 
-Возврат:
-Ничего не вернет.
+* Возврат:
+  * Ничего не вернет.
 
 ### LogoutCurrentAsync
 Данный метод необходим для того, чтобы выйти из текущей сессии, например, только на текущем устройстве. 
 
-Входные данные:
-Принимает Guid userId и Guid JTICurrentAccessToken.
+* Входные данные:
+  * Принимает Guid userId и Guid JTICurrentAccessToken.
 
-Возврат:
-Ничего не вернет.
+* Возврат:
+  * Ничего не вернет.
 
 ### RefreshAsync
 Данный метод необходим для обновления access токена с протекшим временем жизни, и только таким. Несвязанные access токены с refresh токенами нельзя обновить.
 
-Входные данные:
-Принимает модель [RefreshDTO](DTO).
+* Входные данные:
+  * Принимает модель [RefreshDTO](DTO).
 
-Возврат:
-Вернет модель [TokenResponseDTO](DTO), если обновление прошло успешно.
-Создаст исключение [UnauthorizedException](Exceptions), если access токен не валиден, либо не связан с refresh токеном, либо refresh токен не найден.
+* Возврат:
+  * Вернет модель [TokenResponseDTO](DTO), если обновление прошло успешно.
+  * Создаст исключение [UnauthorizedException](Exceptions), если access токен не валиден, либо не связан с refresh токеном, либо refresh токен не найден.
 
 ### GetProfileAsync
 Данный метод необходим для просмотра текущей информации о пользователе.
 
-Входные данные:
-Принимает Guid userId.
+* Входные данные:
+  * Принимает Guid userId.
 
-Возврат:
-Вернет модель [UserResponseDTO](DTO) , если информация получена успешно.
-Создаст исключение [NotFoundException](Exceptions), если пользователь  не найден.
+* Возврат:
+  * Вернет модель [UserResponseDTO](DTO) , если информация получена успешно.
+  * Создаст исключение [NotFoundException](Exceptions), если пользователь  не найден.
 
 ### EditProfileAsync
 Данный метод необходим для изменения информации о пользователе.
 
-Входные данные:
-Принимает принимает модель [UserEditRequestDTO](DTO) и  Guid userId.
+* Входные данные:
+  * Принимает принимает модель [UserEditRequestDTO](DTO) и  Guid userId.
 
-Возврат:
-Вернет модель [UserResponseDTO](DTO), если информация обновлена успешно.
-Создаст исключение [ValidationProblemException](Exceptions), если была допущена ошибка в данных.
-Создаст исключение [NotFoundException](Exceptions), если пользователь не найден.
+* Возврат:
+  * Вернет модель [UserResponseDTO](DTO), если информация обновлена успешно.
+  * Создаст исключение [ValidationProblemException](Exceptions), если была допущена ошибка в данных.
+  * Создаст исключение [NotFoundException](Exceptions), если пользователь не найден.
 
 ## AddressService
 Данный сервис используется в контроллере [AddressController](Controllers).
@@ -77,31 +77,31 @@
 ### GetChildObjectsAsync
 Данный метод необходим для поиска детей родительского элемента в дереве адресных элементов.
 
-Входные данные:
-Принимает int parentObjectId (id родительского элемента) и string? name (название нужного элемента).
+* Входные данные:
+  * Принимает int parentObjectId (id родительского элемента) и string? name (название нужного элемента).
 
-Возврат:
-Вернет список моделей [SearchAddressDTO](DTO), если информация получена успешно.
+* Возврат:
+  * Вернет список моделей [SearchAddressDTO](DTO), если информация получена успешно.
 
 ### GetPathFromRootToObjectAsync
 Данный метод необходим для получения цепочки адресных элементов от корня до указанного элемента.
 
-Входные данные:
-Принимает Guid ObjectGuid (id последнего элемента цепочки).
+* Входные данные:
+  * Принимает Guid ObjectGuid (id последнего элемента цепочки).
 
-Возврат:
-Вернет список моделей [SearchAddressDTO](DTO), если информация получена успешно.
-Создаст исключение [NotFoundException](Exceptions), если элемент не найден.
+* Возврат:
+  * Вернет список моделей [SearchAddressDTO](DTO), если информация получена успешно.
+  * Создаст исключение [NotFoundException](Exceptions), если элемент не найден.
 
 ### GetRegionTimeZoneAsync
 Данный метод необходим для получения разницы времени в данном регионе с Москвой.
 
-Входные данные:
-Принимает Guid ObjectGuid (id адресного элемента).
+* Входные данные:
+  * Принимает Guid ObjectGuid (id адресного элемента).
 
-Возврат:
-Вернет список моделей [RegionTimeZoneDTO](DTO), если информация получена успешно.
-Создаст исключение [NotFoundException](Exceptions), если элемент не найден.
+* Возврат:
+  * Вернет список моделей [RegionTimeZoneDTO](DTO), если информация получена успешно.
+  * Создаст исключение [NotFoundException](Exceptions), если элемент не найден.
 
 ## BasketService
 Данный сервис используется в контроллере [BasketController](Controllers).
@@ -109,31 +109,31 @@
 ### GetDishInBasketAsync
 Данный метод необходим для получения блюд в корзине пользователя.
 
-Входные данные:
-Принимает Guid userId.
+* Входные данные:
+  * Принимает Guid userId.
 
-Возврат:
-Вернет список моделей [DishBasketDTO](DTO), если информация получена успешно.
+* Возврат:
+  * Вернет список моделей [DishBasketDTO](DTO), если информация получена успешно.
 
 ### PutDishInBasketAsync
 Данный метод необходим для добавления блюда в корзину пользователя.
 
-Входные данные:
-Принимает Guid userId и Guid dishId.
+* Входные данные:
+  * Принимает Guid userId и Guid dishId.
 
-Возврат:
-Ничего не вернет.
-Создаст исключение [NotFoundException](Exceptions), если блюдо или пользователь не найдены.
+* Возврат:
+  * Ничего не вернет.
+  * Создаст исключение [NotFoundException](Exceptions), если блюдо или пользователь не найдены.
 
 ### RemoveDishFromBasketAsync
 Данный метод необходим для удаления блюда из корзины пользователя.
 
-Входные данные:
-Принимает Guid userId, Guid dishId и bool increase (нужно ли удалить все блюда данного типа).
+* Входные данные:
+  * Принимает Guid userId, Guid dishId и bool increase (нужно ли удалить все блюда данного типа).
 
-Возврат:
-Ничего не вернет.
-Создаст исключение [NotFoundException](Exceptions), если блюдо или пользователь не найдены.
+* Возврат:
+  * Ничего не вернет.
+  * Создаст исключение [NotFoundException](Exceptions), если блюдо или пользователь не найдены.
 
 ## DishService
 Данный сервис используется в контроллере [DishController](Controllers).
@@ -141,80 +141,80 @@
 ### GetDishesAsync
 Данный метод необходим для получения блюд, которые доставляет сервис.
 
-Входные данные:
-Принимает [catrgory](Enums), bool isVegetarian, [dishSorting](Enums), int page.
+* Входные данные:
+  * Принимает [catrgory](Enums), bool isVegetarian, [dishSorting](Enums), int page.
 
-Возврат:
-Вернет модель [DishPagedListDTO](DTO).
-Создаст исключение [BadRequestException](Exceptions), если была допущена ошибка в данных.
+* Возврат:
+  * Вернет модель [DishPagedListDTO](DTO).
+  * Создаст исключение [BadRequestException](Exceptions), если была допущена ошибка в данных.
 
 ### GetDishAsync
 Данный метод необходим для получения информации о блюде
 
-Входные данные:
-Принимает Guid id блюда.
+* Входные данные:
+  * Принимает Guid id блюда.
 
-Возврат:
-Вернет модель [DishPagedListDTO](DTO).
-Создаст исключение [NotFoundException](Exceptions), если блюдо не было найдено.
+* Возврат:
+  * Вернет модель [DishPagedListDTO](DTO).
+  * Создаст исключение [NotFoundException](Exceptions), если блюдо не было найдено.
 
 ### CheckToSetRatingAsync
 Данный метод необходим для проверки на то, может ли пользователь поставить оценку.
 
-Входные данные:
-Принимает Guid dishId и Guid userId.
+* Входные данные:
+  * Принимает Guid dishId и Guid userId.
 
-Возврат:
-Вернет модель [DishPagedListDTO](DTO).
-Создаст исключение [NotFoundException](Exceptions), если блюдо не было найдено.
+* Возврат:
+  * Вернет модель [DishPagedListDTO](DTO).
+  * Создаст исключение [NotFoundException](Exceptions), если блюдо не было найдено.
 
 ### SetRatingAsync
 Данный метод необходим для того, чтобы пользователь мог поставить оценку заказанному блюду.
 
-Входные данные:
-Принимает Guid dishId и Guid userId.
+* Входные данные:
+  * Принимает Guid dishId и Guid userId.
 
-Возврат:
-Вернет модель [DishPagedListDTO](DTO).
-Создаст исключение [BadRequestException](Exceptions), если была допущена ошибка в данных.
-​​​​​​​Создаст исключение [NotFoundException](Exceptions), если блюдо не было найдено.
+* Возврат:
+  * Вернет модель [DishPagedListDTO](DTO).
+  * Создаст исключение [BadRequestException](Exceptions), если была допущена ошибка в данных.
+​​​​​​​  * Создаст исключение [NotFoundException](Exceptions), если блюдо не было найдено.
 
 ## OrderService
 ### GetOrderInfoAsync
 Данный метод необходим получения информации от заказе.
 
-Входные данные:
-Принимает Guid orderId и Guid userId.
+* Входные данные:
+  * Принимает Guid orderId и Guid userId.
 
-Возврат:
-Вернет модель [OrderDTO](DTO).
-​​​​​​​Создаст исключение [NotFoundException](Exceptions), если указанный заказ не найден.
+* Возврат:
+  * Вернет модель [OrderDTO](DTO).
+​​​​​​​  * Создаст исключение [NotFoundException](Exceptions), если указанный заказ не найден.
 
 ### GetOrderInfoListAsync
 Данный метод необходим получения информации о всех заказа пользователя.
 
-Входные данные:
-Принимает Guid userId.
+* Входные данные:
+  * Принимает Guid userId.
 
-Возврат:
-Вернет список моделей [OrderInfoDTO](DTO).
+* Возврат:
+  * Вернет список моделей [OrderInfoDTO](DTO).
 
 ### CreateOrderFormBasketAsync
 Данный метод необходим создания заказа из текущей корзины пользователя.
 
-Входные данные:
-Принимает модель [OrderCreateDTO](DTO) и Guid userId.
+* Входные данные:
+  * Принимает модель [OrderCreateDTO](DTO) и Guid userId.
 
-Возврат:
-Ничего не вернет.
+* Возврат:
+  * Ничего не вернет.
 
 ### ConfirmOrderDeliveryAsync
 Данный метод необходим создания для подтверждения заказа.
 
-Входные данные:
-Принимает Guid orderId и Guid userId.
+* Входные данные:
+  * Принимает Guid orderId и Guid userId.
 
-Возврат:
-Ничего не вернет.
-​​​​​​​Создаст исключение [BadRequestException](Exceptions), если указано неправильное время доставки.
-​​​​​​​Создаст исключение [NotFoundException](Exceptions), если указанный заказ не найден.
+* Возврат:
+  * Ничего не вернет.
+​​​​​​​  * Создаст исключение [BadRequestException](Exceptions), если указано неправильное время доставки.
+​​​​​​​  * Создаст исключение [NotFoundException](Exceptions), если указанный заказ не найден.
