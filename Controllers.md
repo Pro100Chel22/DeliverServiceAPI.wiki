@@ -11,14 +11,15 @@
 Register
 Данный метод необходим для создания пользователького аккаунта, чтобы потом иметь доступ к основному функционалу сервиса доставик, а именно создание заказов.
 
-Запросы:
-Доступ осуществляется по адресу POST /api/account/register.
-Через тело запроса принимает модель [RegistrationRequestDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#RegistrationRequestDTO).
+  Запросы:
+  Доступ осуществляется по адресу POST /api/account/register.
+  Через тело запроса принимает модель [RegistrationRequestDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#RegistrationRequestDTO).
 
-Ответы:
-Вернет модель [TokenResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#TokenResponseDTO) с кодом 200, если регистрация прошла успешно.
-Вернет модель HttpValidationProblemDetails с кодом 400, если была допущена ошибка в данных.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+  Ответы:
+  Вернет модель [TokenResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#TokenResponseDTO) с кодом 200, если регистрация прошла успешно.
+  Вернет модель HttpValidationProblemDetails с кодом 400, если была допущена ошибка в данных.
+  Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла 
+  непредвиденная ошибка.
 
 Login
 Данный метод необходим для входа в уже существующий аккаунт.
