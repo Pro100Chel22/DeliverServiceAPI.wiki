@@ -31,6 +31,7 @@ HMACSHA256(base64UrlEncode(header) + "." + base64UrlEncode(payload), secret)
 ## Как подключить JWT-токены к проекту ASP.NET?
 Первым делом необходимо установить необходимой пакет, который показан на картинке, в Nuget.
 
+![image](https://github.com/Pro100Chel22/DeliverServiceAPI/assets/120786249/16a25061-72dd-4a01-8317-54b25bf6933f)
 
 Далее в appsettings.json добавить секретный ключ:
 ```
@@ -59,8 +60,9 @@ builder.Services.AddAuthentication(authOptions =>
     });
 ```
 Далее в Program.cs необходимо также добавить [middleware](ASPNET-Middleware) для аутентификации:
-
+```
 app.UseAuthentication();
+```
 Для того, чтобы добавить в Swagger возможность работать с аутентификацией, необходимо добавить следующий код:
 ```
 builder.Services.AddSwaggerGen(options =>
