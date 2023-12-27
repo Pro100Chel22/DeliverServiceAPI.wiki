@@ -1,3 +1,5 @@
+
+***
 # Controllers
 Для сервиса доставки еды были реализованный API контроллеры, каждый из которых имеет определенную роль в данном сервисе доставки.
 
@@ -278,3 +280,4 @@ ConfirmOrderDelivery
 Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 404, если указанный заказ не найден.
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+***
