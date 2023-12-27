@@ -10,12 +10,12 @@
   * [Services](Services)
 * Технологии используемые в проекте
   * [JWT-токены](JWT-токены)
-  * [Net 7](Net-7)
-    * ASPNET Dependency Injection
-    * ASPNET Middleware
-    * ASPNET Web API
-    * Entity Framework
-  * NLog
+  * Net 7
+    * [ASPNET Dependency Injection](ASPNET-Dependency-Injection)
+    * [ASPNET Middleware](ASPNET-Middleware)
+    * [ASPNET Web API](ASPNET-Web-API)
+    * [Entity Framework](Entity-Framework)
+  * [NLog](NLog)
   * Swagger
  * Требования
   * Диаграмма классов предметной области
