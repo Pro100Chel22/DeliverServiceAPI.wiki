@@ -6,7 +6,7 @@
 
 ## DishCategory
 Данная модель предназначена для указании в Dish и DishDTO, к какой категории относится данное блюдо, про эти модели можно найти информацию в вики в разделах [БД](%D0%91%D0%94#Dish) и [DTO](DTO#DishDTO).
-
+```
 public enum DishCategory
 {
     Wok = 1,
@@ -15,10 +15,10 @@ public enum DishCategory
     Desert = 4,
     Drink = 5
 }
-
+```
 ## DishSorting
 Данная модель предназначена для указании в методе контроллера DishController и в методе сервиса DishService, по какому параметру идет сортировка, про эти контроллер и сервис можно найти информацию в вики в разделах [Services](Services#DishService) и [Controllers](Controllers#DishController).
-
+```
 public enum DishSorting
 {
     NameAsc,
@@ -28,10 +28,10 @@ public enum DishSorting
     RatingAsc,
     RatingDesc
 }
-
+```
 ## GarAddressLevel
 Данная модель предназначена для указании в AddressElement и SearchAddressDTO, к какой категории относится данный адресный элемент, про эти модели можно найти информацию в вики в разделах [БД](%D0%91%D0%94#AddressElement%C2%A0) и [DTO](DTO#SearchAddressDTO).
-
+```
 public enum GarAddressLevel
 {
     [Description("Субъект РФ")] Region = 1,
@@ -52,19 +52,19 @@ public enum GarAddressLevel
     [Description("Уровень объектов на дополнительных территориях (устаревшее)")] LevelOfObjectsInAdditionalTerritories = 16,
     [Description("Машино-место")] CarPlace = 17
 }
-
+```
 ## Gender
 Данная модель предназначена для указании в User, RegistrationRequestDTO, UserEditRequestDTO и UserResponseDTO, к какому полу относится данный пользователь, про эти модели можно найти информацию в вики в разделах [БД](%D0%91%D0%94#User) и [DTO](DTO#RegistrationRequestDTO).
-
+```
 public enum Gender
 {
     Male,
     Female
 }
-
+```
 ## HouseType
 Данная модель предназначена для указании в House, к какому типу относится данный дом, про эту модель можно найти информацию в вики в разделе [БД](%D0%91%D0%94#House).
-
+```
 public enum HouseType
 {
     [Description("влд.")] ownership = 1,
@@ -82,21 +82,21 @@ public enum HouseType
     [Description("п-б")] cellar = 13,
     [Description("ОНС")] constructionInProgress = 14
 }
-
+```
 ## Status
 Данная модель предназначена для указании в Order, OrderDTO и OrderInfoDTO, какой статус имеет заказ, про эти модели можно найти информацию в вики в разделах [БД](%D0%91%D0%94#Order) и [DTO](DTO#OrderDTO%C2%A0).
-
+```
 public enum Status
 {
     InProcess = 1,
     Delivered = 2
 }
-
+```
 ## EnumExtensions
 В некоторых случаях требуется получить название константы перечисления, для этого был создан статический класс для взятия названия, либо описание, если оно есть, константы.
 
 Используется в конструкторе SearchAddressDTO для получения описания перечисления GarAddressLevel.
-
+```
 public static class EnumExtensions
 {
     public static string GetDescription(this Enum value)
@@ -113,3 +113,4 @@ public static class EnumExtensions
         return value.ToString();
     }
 }
+```
