@@ -13,25 +13,25 @@
 
 Запросы:
 Доступ осуществляется по адресу POST /api/account/register.
-Через тело запроса принимает модель [RegistrationRequestDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#RegistrationRequestDTO).
+Через тело запроса принимает модель [RegistrationRequestDTO](DTO#RegistrationRequestDTO).
 
 Ответы:
-Вернет модель [TokenResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#TokenResponseDTO) с кодом 200, если регистрация прошла успешно.
+Вернет модель [TokenResponseDTO](DTO#TokenResponseDTO) с кодом 200, если регистрация прошла успешно.
 Вернет модель HttpValidationProblemDetails с кодом 400, если была допущена ошибка в данных.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ### Login
 Данный метод необходим для входа в уже существующий аккаунт.
 
 Запросы:
 Доступ осуществляется по адресу POST /api/account/login.
-Через тело запроса принимает модель [LoginRequestDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#LoginRequestDTO).
+Через тело запроса принимает модель [LoginRequestDTO](DTO#LoginRequestDTO).
 
 Ответы:
-Вернет модель [TokenResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#TokenResponseDTO) с кодом 200, если вход прошел успешно.
+Вернет модель [TokenResponseDTO](DTO#TokenResponseDTO) с кодом 200, если вход прошел успешно.
 Вернет модель HttpValidationProblemDetails с кодом 400, если была допущена ошибка в данных.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 404, если пользователь с таким паролем и почтой не найден.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 404, если пользователь с таким паролем и почтой не найден.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ### LogoutAll
 Данный метод необходим для того, чтобы выйти из всех текущих сессий, например, на разных устройствах. 
@@ -41,10 +41,10 @@
 Для доступа к методу необходимо в header запроса указать JWT токен, выданный при регистрации или входа в существующий аккаунт.
 
 Ответы:
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 200, если выход из всех сессий прошел успешно.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 200, если выход из всех сессий прошел успешно.
 Вернет код 401, если не указан JWT токен или токен больше не валиден по времени.
 Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
-Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
+Вернет модель [ResponseDTO](DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ### LogoutCurrent
 Данный метод необходим для того, чтобы выйти из текущей сессии, например, только на текущем устройстве. 
