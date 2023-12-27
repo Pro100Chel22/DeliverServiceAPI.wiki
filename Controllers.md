@@ -8,20 +8,19 @@
 ## AccountController
 Данный контроллер был создан в целях поддержки пользовательских аккаунтов, с помощью которых пользователь может иметь возможность хранить личные данные и получать доступ к методам требующих авторизации.
 
-Register
-Данный метод необходим для создания пользователького аккаунта, чтобы потом иметь доступ к основному функционалу сервиса доставик, а именно создание заказов.
+### Register
+Данный метод необходим для создания пользовательского аккаунта, чтобы потом иметь доступ к основному функционалу сервиса доставок, а именно создание заказов.
 
-  Запросы:
-  Доступ осуществляется по адресу POST /api/account/register.
-  Через тело запроса принимает модель [RegistrationRequestDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#RegistrationRequestDTO).
+Запросы:
+Доступ осуществляется по адресу POST /api/account/register.
+Через тело запроса принимает модель [RegistrationRequestDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#RegistrationRequestDTO).
 
-  Ответы:
-  Вернет модель [TokenResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#TokenResponseDTO) с кодом 200, если регистрация прошла успешно.
-  Вернет модель HttpValidationProblemDetails с кодом 400, если была допущена ошибка в данных.
-  Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла 
-  непредвиденная ошибка.
+Ответы:
+Вернет модель [TokenResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#TokenResponseDTO) с кодом 200, если регистрация прошла успешно.
+Вернет модель HttpValidationProblemDetails с кодом 400, если была допущена ошибка в данных.
+Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
-Login
+### Login
 Данный метод необходим для входа в уже существующий аккаунт.
 
 Запросы:
@@ -34,7 +33,7 @@ Login
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 404, если пользователь с таким паролем и почтой не найден.
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
-LogoutAll
+### LogoutAll
 Данный метод необходим для того, чтобы выйти из всех текущих сессий, например, на разных устройствах. 
 
 Запросы:
@@ -47,7 +46,7 @@ LogoutAll
 Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
-LogoutCurrent
+### LogoutCurrent
 Данный метод необходим для того, чтобы выйти из текущей сессии, например, только на текущем устройстве. 
 
 Запросы:
@@ -60,7 +59,7 @@ LogoutCurrent
 Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
-Refresh
+### Refresh
 Данный метод необходим для обновления access токена с протекшим временем жизни, и только таким. Несвязанные access токены с refresh токенами нельзя обновить.
 
 Запросы:
@@ -73,7 +72,7 @@ Refresh
 Вернет код 401, если access токен не валиден, либо не связан с refresh токеном, либо refresh токен не найден.
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
-GetUserInfo
+### GetUserInfo
 Данный метод необходим для просмотра текущей информации о пользователе.
 
 Запросы:
@@ -86,7 +85,7 @@ GetUserInfo
 Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
-EditUserInfo
+### EditUserInfo
 Данный метод необходим для изменения информации о пользователе.
 
 Запросы:
@@ -102,7 +101,7 @@ EditUserInfo
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ## AddressController
-GetAddress
+### GetAddress
 Данный метод необходим для поиска детей родительского элемента в дереве адресных элементов.
 
 Запросы:
@@ -113,7 +112,7 @@ GetAddress
 Вернет список моделей [SearchAddressDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#SearchAddressDTO) с кодом 200, если информация получена успешно.
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
-GetAddressChain
+### GetAddressChain
 Данный метод необходим для получения цепочки адресных элементов от корня до указанного элемента.
 
 Запросы:
@@ -126,8 +125,8 @@ GetAddressChain
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ## BasketController
-GetDishInBasket
-Данный метод необходим для получения блюд в корзне пользователя.
+### GetDishInBasket
+Данный метод необходим для получения блюд в корзине пользователя.
 
 Запросы:
 Доступ осуществляется по адресу GET /api/basket.
@@ -139,7 +138,7 @@ GetDishInBasket
 Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
-PutDishInBasket
+### PutDishInBasket
 Данный метод необходим для добавления блюда в корзину пользователя.
 
 Запросы:
@@ -154,7 +153,7 @@ PutDishInBasket
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 404, если указанное блюдо не найден.
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
-DeletDishFromBasket
+### DeletDishFromBasket
 Данный метод необходим для удаления блюда из корзины пользователя.
 
 Запросы:
@@ -170,7 +169,7 @@ DeletDishFromBasket
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ## DishController
-GetDishesAsync
+### GetDishesAsync
 Данный метод необходим для получения блюд, которые доставляет сервис.
 
 Запросы:
@@ -182,7 +181,7 @@ GetDishesAsync
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 400, если была допущена ошибка в данных.
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
-GetDishInfoAsync
+### GetDishInfoAsync
 Данный метод необходим для получения информации о блюде
 
 Запросы:
@@ -194,7 +193,7 @@ GetDishInfoAsync
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 404, если указанное блюдо не найден.
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
-CheckSetRating
+### CheckSetRating
 Данный метод необходим для проверки на то, может ли пользователь поставить оценку.
 
 Запросы:
@@ -209,7 +208,7 @@ CheckSetRating
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 404, если указанное блюдо не найден.
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
-SetRating
+### SetRating
 Данный метод необходим для того, чтобы пользователь мог поставить оценку заказанному блюду.
 
 Запросы:
@@ -225,7 +224,7 @@ SetRating
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
 ## OrderController
-GetOrderInfo
+### GetOrderInfo
 Данный метод необходим получения информации от заказе.
 
 Запросы:
@@ -240,7 +239,7 @@ GetOrderInfo
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 404, если указанный заказ не найден.
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
-GetListOrderInfo
+### GetListOrderInfo
 Данный метод необходим получения информации о всех заказа пользователя.
 
 Запросы:
@@ -253,7 +252,7 @@ GetListOrderInfo
 Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
-CreatOrderFromBasket
+### CreatOrderFromBasket
 Данный метод необходим создания заказа из текущей корзины пользователя.
 
 Запросы:
@@ -267,7 +266,7 @@ CreatOrderFromBasket
 Вернет код 403, если токен больше не валиден по причине несвязанности с refresh токеном.
 Вернет модель [ResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO#ResponseDTO) с кодом 500, если на сервере произошла непредвиденная ошибка.
 
-ConfirmOrderDelivery
+### ConfirmOrderDelivery
 Данный метод необходим создания для подтверждения заказа.
 
 Запросы:
