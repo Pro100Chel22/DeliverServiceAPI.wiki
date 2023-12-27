@@ -2,7 +2,7 @@
 * Реализованные части проекта
   * [Controllers](Controllers)
   * [Exceptions](Exceptions)
-  * Middlewares
+  * [Middlewares](Middlewares)
   * Models
     * DTO
     * Enums
