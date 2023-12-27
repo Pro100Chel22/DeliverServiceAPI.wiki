@@ -4,9 +4,9 @@
   * [Exceptions](Exceptions)
   * [Middlewares](Middlewares)
   * Models
-    * DTO
-    * Enums
-    * БД
+    * [DTO](DTO)
+    * [Enums](Enums)
+    * [БД](БД)
   * Services
 * Технологии используемые в проекте
   * JWT-токены
