@@ -1,26 +1,26 @@
 ##  UserRepository
-Данный сервис используется в контроллере [AccountController](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Controllers).
+Данный сервис используется в контроллере [AccountController](Controllers).
 
 ###  RegisterAsync
 Данный метод необходим для создания пользовательского аккаунта.
 
 Входные данные:
-Принимает модель [RegistrationRequestDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO).
+Принимает модель [RegistrationRequestDTO](DTO).
 
 Возврат:
-Вернет модель [TokenResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO), если регистрация прошла успешно.
-Создаст исключение [ValidationProblemException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если была допущена ошибка в данных.
+Вернет модель [TokenResponseDTO](DTO), если регистрация прошла успешно.
+Создаст исключение [ValidationProblemException](Exceptions), если была допущена ошибка в данных.
 
 ### LoginAsync
 Данный метод необходим для входа в уже существующий аккаунт.
 
 Входные данные:
-Принимает модель [LoginRequestDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO).
+Принимает модель [LoginRequestDTO](DTO).
 
 Возврат:
-Вернет модель [TokenResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO), если регистрация прошла успешно.
-Создаст исключение [ValidationProblemException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если была допущена ошибка в данных.
-Создаст исключение [NotFoundException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если пользователь с таким паролем и почтой не найден.
+Вернет модель [TokenResponseDTO](DTO), если регистрация прошла успешно.
+Создаст исключение [ValidationProblemException](Exceptions), если была допущена ошибка в данных.
+Создаст исключение [NotFoundException](Exceptions), если пользователь с таким паролем и почтой не найден.
 
 ### LogoutAllAsync
 Данный метод необходим для того, чтобы выйти из всех текущих сессий, например, на разных устройствах. 
@@ -44,11 +44,11 @@
 Данный метод необходим для обновления access токена с протекшим временем жизни, и только таким. Несвязанные access токены с refresh токенами нельзя обновить.
 
 Входные данные:
-Принимает модель [RefreshDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO).
+Принимает модель [RefreshDTO](DTO).
 
 Возврат:
-Вернет модель [TokenResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO), если обновление прошло успешно.
-Создаст исключение [UnauthorizedException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если access токен не валиден, либо не связан с refresh токеном, либо refresh токен не найден.
+Вернет модель [TokenResponseDTO](DTO), если обновление прошло успешно.
+Создаст исключение [UnauthorizedException](Exceptions), если access токен не валиден, либо не связан с refresh токеном, либо refresh токен не найден.
 
 ### GetProfileAsync
 Данный метод необходим для просмотра текущей информации о пользователе.
@@ -57,22 +57,22 @@
 Принимает Guid userId.
 
 Возврат:
-Вернет модель [UserResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO) , если информация получена успешно.
-Создаст исключение [NotFoundException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если пользователь  не найден.
+Вернет модель [UserResponseDTO](DTO) , если информация получена успешно.
+Создаст исключение [NotFoundException](Exceptions), если пользователь  не найден.
 
 ### EditProfileAsync
 Данный метод необходим для изменения информации о пользователе.
 
 Входные данные:
-Принимает принимает модель [UserEditRequestDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO) и  Guid userId.
+Принимает принимает модель [UserEditRequestDTO](DTO) и  Guid userId.
 
 Возврат:
-Вернет модель [UserResponseDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO), если информация обновлена успешно.
-Создаст исключение [ValidationProblemException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если была допущена ошибка в данных.
-Создаст исключение [NotFoundException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если пользователь не найден.
+Вернет модель [UserResponseDTO](DTO), если информация обновлена успешно.
+Создаст исключение [ValidationProblemException](Exceptions), если была допущена ошибка в данных.
+Создаст исключение [NotFoundException](Exceptions), если пользователь не найден.
 
 ## AddressService
-Данный сервис используется в контроллере [AddressController](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Controllers).
+Данный сервис используется в контроллере [AddressController](Controllers).
 
 ### GetChildObjectsAsync
 Данный метод необходим для поиска детей родительского элемента в дереве адресных элементов.
@@ -81,7 +81,7 @@
 Принимает int parentObjectId (id родительского элемента) и string? name (название нужного элемента).
 
 Возврат:
-Вернет список моделей [SearchAddressDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO), если информация получена успешно.
+Вернет список моделей [SearchAddressDTO](DTO), если информация получена успешно.
 
 ### GetPathFromRootToObjectAsync
 Данный метод необходим для получения цепочки адресных элементов от корня до указанного элемента.
@@ -90,30 +90,30 @@
 Принимает Guid ObjectGuid (id последнего элемента цепочки).
 
 Возврат:
-Вернет список моделей [SearchAddressDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO), если информация получена успешно.
-Создаст исключение [NotFoundException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если элемент не найден.
+Вернет список моделей [SearchAddressDTO](DTO), если информация получена успешно.
+Создаст исключение [NotFoundException](Exceptions), если элемент не найден.
 
 ### GetRegionTimeZoneAsync
 Данный метод необходим для получения разницы времени в данном регионе с Москвой.
 
 Входные данные:
-Принимает Guid ObjectGuid (id адрессного элемента).
+Принимает Guid ObjectGuid (id адресного элемента).
 
 Возврат:
-Вернет список моделей [RegionTimeZoneDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO), если информация получена успешно.
-Создаст исключение [NotFoundException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если элемент не найден.
+Вернет список моделей [RegionTimeZoneDTO](DTO), если информация получена успешно.
+Создаст исключение [NotFoundException](Exceptions), если элемент не найден.
 
 ## BasketService
-Данный сервис используется в контроллере [BasketController](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Controllers).
+Данный сервис используется в контроллере [BasketController](Controllers).
 
 ### GetDishInBasketAsync
-Данный метод необходим для получения блюд в корзне пользователя.
+Данный метод необходим для получения блюд в корзине пользователя.
 
 Входные данные:
 Принимает Guid userId.
 
 Возврат:
-Вернет список моделей [DishBasketDTO](https://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO), если информация получена успешно.
+Вернет список моделей [DishBasketDTO](DTO), если информация получена успешно.
 
 ### PutDishInBasketAsync
 Данный метод необходим для добавления блюда в корзину пользователя.
@@ -123,7 +123,7 @@
 
 Возврат:
 Ничего не вернет.
-Создаст исключение [NotFoundException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если блюдо или пользователь не найдены.
+Создаст исключение [NotFoundException](Exceptions), если блюдо или пользователь не найдены.
 
 ### RemoveDishFromBasketAsync
 Данный метод необходим для удаления блюда из корзины пользователя.
@@ -133,20 +133,20 @@
 
 Возврат:
 Ничего не вернет.
-Создаст исключение [NotFoundException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если блюдо или пользователь не найдены.
+Создаст исключение [NotFoundException](Exceptions), если блюдо или пользователь не найдены.
 
 ## DishService
-Данный сервис используется в контроллере [DishController](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Controllers).
+Данный сервис используется в контроллере [DishController](Controllers).
 
 ### GetDishesAsync
 Данный метод необходим для получения блюд, которые доставляет сервис.
 
 Входные данные:
-Принимает [catrgory](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Enums)[], bool isVegetarian, [dishSorting](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Enums), int page.
+Принимает [catrgory](Enums), bool isVegetarian, [dishSorting](Enums), int page.
 
 Возврат:
-Вернет модель [DishPagedListDTO](http://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO).
-Создаст исключение [BadRequestException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если была допущена ошибка в данных.
+Вернет модель [DishPagedListDTO](DTO).
+Создаст исключение [BadRequestException](Exceptions), если была допущена ошибка в данных.
 
 ### GetDishAsync
 Данный метод необходим для получения информации о блюде
@@ -155,8 +155,8 @@
 Принимает Guid id блюда.
 
 Возврат:
-Вернет модель [DishPagedListDTO](http://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO).
-Создаст исключение [NotFoundException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если блюдо не было найдено.
+Вернет модель [DishPagedListDTO](DTO).
+Создаст исключение [NotFoundException](Exceptions), если блюдо не было найдено.
 
 ### CheckToSetRatingAsync
 Данный метод необходим для проверки на то, может ли пользователь поставить оценку.
@@ -165,8 +165,8 @@
 Принимает Guid dishId и Guid userId.
 
 Возврат:
-Вернет модель [DishPagedListDTO](http://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO).
-Создаст исключение [NotFoundException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если блюдо не было найдено.
+Вернет модель [DishPagedListDTO](DTO).
+Создаст исключение [NotFoundException](Exceptions), если блюдо не было найдено.
 
 ### SetRatingAsync
 Данный метод необходим для того, чтобы пользователь мог поставить оценку заказанному блюду.
@@ -175,9 +175,9 @@
 Принимает Guid dishId и Guid userId.
 
 Возврат:
-Вернет модель [DishPagedListDTO](http://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO).
-Создаст исключение [BadRequestException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если была допущена ошибка в данных.
-​​​​​​​Создаст исключение [NotFoundException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если блюдо не было найдено.
+Вернет модель [DishPagedListDTO](DTO).
+Создаст исключение [BadRequestException](Exceptions), если была допущена ошибка в данных.
+​​​​​​​Создаст исключение [NotFoundException](Exceptions), если блюдо не было найдено.
 
 ## OrderService
 ### GetOrderInfoAsync
@@ -187,8 +187,8 @@
 Принимает Guid orderId и Guid userId.
 
 Возврат:
-Вернет модель [OrderDTO](http://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO).
-​​​​​​​Создаст исключение [NotFoundException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если указанный заказ не найден.
+Вернет модель [OrderDTO](DTO).
+​​​​​​​Создаст исключение [NotFoundException](Exceptions), если указанный заказ не найден.
 
 ### GetOrderInfoListAsync
 Данный метод необходим получения информации о всех заказа пользователя.
@@ -197,13 +197,13 @@
 Принимает Guid userId.
 
 Возврат:
-Вернет список моделей [OrderInfoDTO](http://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO).
+Вернет список моделей [OrderInfoDTO](DTO).
 
 ### CreateOrderFormBasketAsync
 Данный метод необходим создания заказа из текущей корзины пользователя.
 
 Входные данные:
-Принимает модель [OrderCreateDTO](http://science.pm.kreosoft.space/projects/test-o_o/wiki/DTO) и Guid userId.
+Принимает модель [OrderCreateDTO](DTO) и Guid userId.
 
 Возврат:
 Ничего не вернет.
@@ -216,5 +216,5 @@
 
 Возврат:
 Ничего не вернет.
-​​​​​​​Создаст исключение [BadRequestException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если указано неправильное время доставки.
-​​​​​​​Создаст исключение [NotFoundException](https://science.pm.kreosoft.space/projects/test-o_o/wiki/Exceptions), если указанный заказ не найден.
+​​​​​​​Создаст исключение [BadRequestException](Exceptions), если указано неправильное время доставки.
+​​​​​​​Создаст исключение [NotFoundException](Exceptions), если указанный заказ не найден.
