@@ -1,1 +1,3 @@
-Welcome to the DeliverServiceAPI wiki!
+Добро пожаловать в вики DeliverServiceAPI!
+
+Для навигации по вики используйте sidebar.
