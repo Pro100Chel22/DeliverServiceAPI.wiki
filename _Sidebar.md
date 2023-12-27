@@ -9,7 +9,7 @@
     * [БД](БД)
   * [Services](Services)
 * Технологии используемые в проекте
-  * [JWT-токены](JWT-токены)
+  * [JWT-токены](JWT‐токены)
   * Net 7
     * [ASPNET Dependency Injection](ASPNET-Dependency-Injection)
     * [ASPNET Middleware](ASPNET-Middleware)
